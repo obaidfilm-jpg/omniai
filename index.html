@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniAI | منصة الذكاء الاصطناعي الشاملة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Marked.js & Highlight.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        /* تنسيق الروابط الزرقاء */
+        .prose a {
+            color: #2563eb !important;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .dark .prose a {
+            color: #60a5fa !important;
+        }
+        .prose a:hover {
+            color: #1d4ed8 !important;
+        }
+        .dark .prose a:hover {
+            color: #93c5fd !important;
+        }
+        /* تنسيق الأكواد */
+        .prose pre {
+            direction: ltr;
+            text-align: left;
+            background: #1e293b;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin: 0.75rem 0;
+            position: relative;
+            overflow-x: auto;
+        }
+        .prose code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+        }
+        .prose p { margin-bottom: 0.75rem; line-height: 1.75; }
+        .prose ul, .prose ol { margin-right: 1.5rem; margin-bottom: 0.75rem; }
+        .prose li { margin-bottom: 0.35rem; }
+        .prose h1, .prose h2, .prose h3 { font-weight: 700; margin-top: 1rem; margin-bottom: 0.5rem; }
+        
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 h-screen flex overflow-hidden transition-colors duration-200">
+
+    <!-- القائمة الجانبية (Sidebar) -->
+    <aside id="sidebar" class="w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 z-30 fixed md:static inset-y-0 right-0 transform translate-x-full md:translate-x-0">
+        <div>
+            <!-- الشعار -->
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-xl tracking-tight bg-gradient-to-l from-blue-600 to-indigo-400 bg-clip-text text-transparent">OmniAI</h1>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">الذكاء الاصطناعي المتكامل</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="md:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- زر محادثة جديدة -->
+            <div class="p-3">
+                <button onclick="newChat()" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>محادثة جديدة</span>
+                </button>
+            </div>
+
+            <!-- سجل المحادثات -->
+            <div class="px-3 py-2">
+                <p class="text-xs font-semibold
